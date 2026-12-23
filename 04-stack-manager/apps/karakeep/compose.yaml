@@ -1,0 +1,61 @@
+services:
+  web:
+    # the app's image, and which version (more on versions below)
+    image: ghcr.io/karakeep-app/karakeep:release
+    # a fixed name, so commands like "docker logs karakeep" work
+    container_name: karakeep
+    # start it again after a crash or a reboot, unless you stopped it yourself
+    restart: unless-stopped
+    ports:
+      # a port on your server : the app's port inside the container
+      - "${HOST_PORT}:3000"
+    environment:
+      # where Karakeep keeps its data inside the container
+      DATA_DIR: /data
+      # the secrets and settings, filled in from .env
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      NEXTAUTH_URL: ${NEXTAUTH_URL}
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      DISABLE_SIGNUPS: ${DISABLE_SIGNUPS}
+      # where to find the other two containers, by their service names
+      MEILI_ADDR: http://meilisearch:7700
+      BROWSER_WEB_URL: http://chrome:9222
+    volumes:
+      # where the app keeps its data; pick one (see "Where the data lives" below)
+      - karakeep-data:/data       # a named volume that Docker looks after
+      # - ./data:/data            # or a data folder next to this file (bind mount)
+
+  meilisearch:
+    # an exact version, as in Karakeep's own compose file (see "Pinning versions")
+    image: getmeili/meilisearch:v1.55.0
+    container_name: karakeep-meilisearch
+    restart: unless-stopped
+    environment:
+      # the same key as Karakeep's, so only Karakeep can use it
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - karakeep-search:/meili_data        # the search index (named volume)
+      # - ./meilisearch:/meili_data        # or a folder next to this file (bind mount)
+
+  chrome:
+    image: ghcr.io/karakeep-app/karakeep-chrome:release
+    container_name: karakeep-chrome
+    restart: unless-stopped
+    # a tiny helper that tidies up after the browser's processes
+    init: true
+    # the browser's settings, from Karakeep's own compose file
+    command:
+      - --disable-gpu
+      - --disable-dev-shm-usage
+      - --hide-scrollbars
+      - --disable-blink-features=AutomationControlled
+      - --window-size=1440,900
+
+# the named volumes; "name:" keeps the names exactly as written
+# (otherwise Compose puts the folder name in front, e.g. karakeep_karakeep-data)
+volumes:
+  karakeep-data:
+    name: karakeep-data
+  karakeep-search:
+    name: karakeep-search

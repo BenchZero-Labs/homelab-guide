@@ -1,0 +1,3 @@
+# app data and real settings never go in the repo
+**/data/
+**/.env

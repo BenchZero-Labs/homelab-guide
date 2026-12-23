@@ -1,0 +1,30 @@
+[Unit]
+Description=Karakeep bookmarks
+# start search and the browser first
+Requires=karakeep-meilisearch.service karakeep-chrome.service
+After=karakeep-meilisearch.service karakeep-chrome.service
+
+[Container]
+Image=ghcr.io/karakeep-app/karakeep:release
+ContainerName=karakeep
+# the private network the three containers share
+Network=karakeep.network
+# a port on your server : the app's port inside the container
+PublishPort=9090:3000
+# the same .env file as the compose version
+EnvironmentFile=%h/apps/karakeep/.env
+Environment=DATA_DIR=/data
+Environment=MEILI_ADDR=http://karakeep-meilisearch:7700
+Environment=BROWSER_WEB_URL=http://karakeep-chrome:9222
+# a named volume, with the same name as in the compose version
+Volume=karakeep-data:/data
+# or a folder you choose: %h means your home folder; :Z is for SELinux (below)
+# Volume=%h/apps/karakeep/data:/data:Z
+
+[Service]
+# start it again if it stops
+Restart=always
+
+[Install]
+# start it automatically (at boot too, once lingering is on: see below)
+WantedBy=default.target

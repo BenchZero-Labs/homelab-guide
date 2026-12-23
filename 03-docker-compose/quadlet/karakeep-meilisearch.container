@@ -1,0 +1,19 @@
+[Unit]
+Description=Karakeep search (Meilisearch)
+
+[Container]
+Image=docker.io/getmeili/meilisearch:v1.55.0
+ContainerName=karakeep-meilisearch
+Network=karakeep.network
+EnvironmentFile=%h/apps/karakeep/.env
+Environment=MEILI_NO_ANALYTICS=true
+# a named volume, the same one as the compose version
+Volume=karakeep-search:/meili_data
+# or a folder you choose
+# Volume=%h/apps/karakeep/meilisearch:/meili_data:Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

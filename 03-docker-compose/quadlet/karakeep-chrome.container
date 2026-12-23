@@ -1,0 +1,15 @@
+[Unit]
+Description=Karakeep page fetcher (Chrome)
+
+[Container]
+Image=ghcr.io/karakeep-app/karakeep-chrome:release
+ContainerName=karakeep-chrome
+Network=karakeep.network
+RunInit=true
+Exec=--disable-gpu --disable-dev-shm-usage --hide-scrollbars --disable-blink-features=AutomationControlled --window-size=1440,900
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

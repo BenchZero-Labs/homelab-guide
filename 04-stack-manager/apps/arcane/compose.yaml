@@ -1,0 +1,22 @@
+services:
+  arcane:
+    image: getarcaneapp/manager:latest
+    container_name: arcane
+    restart: unless-stopped
+    ports:
+      - "3552:3552"
+    environment:
+      ARCANE_ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      ARCANE_PROJECTS_DIRECTORY: ${APPS_DIR}
+      TZ: ${TZ}
+      # Arcane sends an anonymous "still running" check-in by default; this turns it off
+      ARCANE_ANALYTICS_ENABLED: "false"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock   # how Arcane gives Docker its orders (below)
+      - arcane-data:/app/data          # Arcane's own settings and database
+      # - ./data:/app/data             # or a folder next to this file (bind mount)
+      - ${APPS_DIR}:${APPS_DIR}
+
+volumes:
+  arcane-data:
+    name: arcane-data

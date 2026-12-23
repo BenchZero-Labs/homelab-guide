@@ -1,0 +1,2 @@
+[Network]
+# a private network for Karakeep's three containers, so they can find each other by name
