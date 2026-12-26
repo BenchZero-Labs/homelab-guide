@@ -12,6 +12,7 @@ to copy (like the prologue) don't have a folder.
 | [02-first-app-docker](02-first-app-docker/) | [Your first app: install it, or run it in a container](https://benchzerolabs.com/homelab/first-app-docker/) |
 | [03-docker-compose](03-docker-compose/) | [Apps that come back after a restart](https://benchzerolabs.com/homelab/docker-compose/) |
 | [05-stack-manager](05-stack-manager/) | [A control panel for your apps](https://benchzerolabs.com/homelab/stack-manager/) |
+| [06-own-photos](06-own-photos/) | [Your own photos and videos](https://benchzerolabs.com/homelab/own-photos/) |
 
 ## Using it
 
